@@ -1,1 +1,1641 @@
-# Yui_1128.github.io
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER CARD LOUNGE | 未来型ネオン・トランプ＆ホログラムペット進化ラボ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            background-color: #040914;
+        }
+        /* 重厚なサイバー空間背景＆ネオングリッド */
+        .cyber-bg {
+            background:
+                radial-gradient(circle at 15% 12%, rgba(0, 242, 254, 0.25) 0%, transparent 42%),
+                radial-gradient(circle at 85% 15%, rgba(255, 0, 128, 0.28) 0%, transparent 42%),
+                radial-gradient(circle at 50% 95%, rgba(56, 189, 248, 0.22) 0%, transparent 50%),
+                linear-gradient(160deg, #030712 0%, #091326 48%, #150924 100%);
+            position: relative;
+        }
+        .cyber-bg::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(34, 211, 238, 0.11) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(244, 114, 182, 0.11) 1px, transparent 1px);
+            background-size: 42px 42px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        /* 走査線（スキャンライン）エフェクト */
+        .cyber-scanlines::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 3px,
+                rgba(6, 182, 212, 0.03) 4px
+            );
+            pointer-events: none;
+            z-index: 40;
+        }
+        /* サイバーガラスパネル＋コーナー発光 */
+        .cyber-panel {
+            background: linear-gradient(145deg, rgba(9, 18, 38, 0.88) 0%, rgba(16, 12, 36, 0.84) 100%);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(34, 211, 238, 0.45);
+            box-shadow:
+                0 10px 36px rgba(0, 0, 0, 0.75),
+                inset 0 0 24px rgba(34, 211, 238, 0.12),
+                0 0 18px rgba(236, 72, 153, 0.16);
+            position: relative;
+        }
+        .cyber-panel::before {
+            content: '';
+            position: absolute;
+            top: -1px; left: 16px; right: 16px; height: 2px;
+            background: linear-gradient(90deg, transparent, #22d3ee, #f472b6, transparent);
+            opacity: 0.85;
+        }
+        .cyber-card-hover {
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .cyber-card-hover:hover {
+            transform: translateY(-5px) scale(1.01);
+            border-color: #f472b6;
+            box-shadow:
+                0 14px 32px rgba(34, 211, 238, 0.32),
+                0 0 28px rgba(244, 114, 182, 0.42),
+                inset 0 0 18px rgba(244, 114, 182, 0.16);
+        }
+        .font-cyber {
+            font-family: 'Orbitron', 'Inter', sans-serif;
+        }
+        .neon-text-cyan {
+            text-shadow: 0 0 10px rgba(34, 211, 238, 0.75), 0 0 22px rgba(34, 211, 238, 0.4);
+        }
+        .neon-text-pink {
+            text-shadow: 0 0 10px rgba(244, 114, 182, 0.75), 0 0 22px rgba(244, 114, 182, 0.4);
+        }
+        /* ホログラムカプセル＆浮遊アニメーション */
+        @keyframes holoFloat {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-7px) scale(1.03); }
+        }
+        @keyframes holoBeam {
+            0%, 100% { opacity: 0.45; }
+            50% { opacity: 0.85; }
+        }
+        .holo-capsule {
+            background: linear-gradient(180deg, rgba(34, 211, 238, 0.08) 0%, rgba(34, 211, 238, 0.22) 70%, rgba(244, 114, 182, 0.32) 100%);
+            border: 1px solid rgba(103, 232, 249, 0.55);
+            box-shadow: inset 0 0 24px rgba(34, 211, 238, 0.28), 0 0 24px rgba(34, 211, 238, 0.25);
+        }
+        .holo-pet-float {
+            animation: holoFloat 3.2s ease-in-out infinite;
+            filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.8)) drop-shadow(0 0 24px rgba(244, 114, 182, 0.65));
+        }
+        .holo-ring {
+            border: 2px solid rgba(34, 211, 238, 0.75);
+            box-shadow: 0 0 16px rgba(34, 211, 238, 0.8), inset 0 0 12px rgba(244, 114, 182, 0.6);
+            animation: holoBeam 2.4s ease-in-out infinite;
+        }
+        /* トランプカード */
+        .playing-card {
+            width: 56px;
+            height: 82px;
+            border-radius: 10px;
+            background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+            border: 2px solid #cbd5e1;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+            display: inline-flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 4px 6px;
+            user-select: none;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+            position: relative;
+            flex-shrink: 0;
+        }
+        @media (min-width: 640px) {
+            .playing-card { width: 68px; height: 98px; padding: 6px 8px; }
+        }
+        .playing-card.red-suit { color: #e11d48; }
+        .playing-card.black-suit { color: #0f172a; }
+        .playing-card.joker-card {
+            background: linear-gradient(145deg, #fdf2f8 0%, #e0f2fe 100%);
+            border-color: #f472b6;
+            color: #be185d;
+        }
+        .playing-card.card-selectable { cursor: pointer; }
+        .playing-card.card-selectable:hover {
+            transform: translateY(-9px);
+            border-color: #22d3ee;
+            box-shadow: 0 10px 22px rgba(34, 211, 238, 0.55);
+        }
+        .playing-card.card-selected {
+            transform: translateY(-15px) !important;
+            border-color: #f43f5e !important;
+            box-shadow: 0 12px 26px rgba(244, 63, 94, 0.75) !important;
+        }
+        .card-back {
+            width: 56px;
+            height: 82px;
+            border-radius: 10px;
+            border: 2px solid rgba(34, 211, 238, 0.8);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55), inset 0 0 12px rgba(244, 114, 182, 0.35);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0284c7 0%, #1e1b4b 50%, #db2777 100%);
+        }
+        @media (min-width: 640px) {
+            .card-back { width: 68px; height: 98px; }
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="cyber-bg cyber-scanlines min-h-screen flex flex-col justify-between text-sky-50">
+
+    <!-- 固定サイバーヘッダー -->
+    <header id="main-site-header" class="sticky top-0 z-30 bg-[#040a18]/90 backdrop-blur-xl border-b border-cyan-400/40 shadow-[0_4px_24px_rgba(0,0,0,0.75)]">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <button type="button" onclick="switchScreen('lobby')" class="flex items-center gap-3 text-left group">
+                <div class="relative w-10 h-10 rounded-xl bg-slate-950 border border-cyan-400/70 flex items-center justify-center shadow-[0_0_18px_rgba(34,211,238,0.5),inset_0_0_10px_rgba(244,114,182,0.4)] group-hover:scale-105 transition">
+                    <span class="text-xl font-black text-transparent bg-clip-text bg-gradient-to-b from-cyan-300 to-pink-400">♠</span>
+                </div>
+                <div>
+                    <div class="font-cyber font-black text-sm sm:text-base tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-white to-pink-400 neon-text-cyan">
+                        CYBER CARD LOUNGE
+                    </div>
+                    <div class="text-[9px] sm:text-[10px] font-cyber text-cyan-300/80 tracking-[0.2em]">NEON HOLOGRAPHIC ARENA // VER 4.2</div>
+                </div>
+            </button>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="hidden sm:flex items-center gap-1.5 bg-slate-950/90 border border-cyan-400/40 rounded-xl px-2.5 py-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="header-pet-badge" class="font-cyber text-[10px] font-bold text-cyan-200">LV.1 ネオン・フォックス</span>
+                </div>
+                <div class="flex items-center gap-1.5 bg-slate-950/95 border border-pink-400/50 rounded-xl px-3 py-1.5 shadow-[0_0_12px_rgba(244,114,182,0.25)]">
+                    <i class="fa-solid fa-coins text-amber-300 text-xs"></i>
+                    <span id="header-coins" class="font-cyber font-black text-xs sm:text-sm text-cyan-200">5,000</span>
+                    <span class="text-[10px] text-pink-400 font-cyber font-black">C</span>
+                </div>
+                <button type="button" onclick="switchScreen('rules')" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-pink-500 text-slate-950 font-black text-xs shadow-[0_0_16px_rgba(34,211,238,0.45)] hover:brightness-110 transition">
+                    📖 ルール説明
+                </button>
+            </div>
+        </div>
+
+        <!-- ネオンタブバー -->
+        <nav class="max-w-7xl mx-auto px-3 sm:px-6 pb-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button type="button" data-nav="lobby" onclick="switchScreen('lobby')" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-black whitespace-nowrap bg-gradient-to-r from-cyan-500 to-pink-500 text-white shadow">🏠 ロビー</button>
+            <button type="button" data-nav="petlab" onclick="switchScreen('petlab')" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-black whitespace-nowrap bg-slate-950/90 text-pink-200 border border-pink-400/45 hover:border-cyan-300">🐾 ペット進化ラボ</button>
+            <button type="button" data-nav="roulette" onclick="switchScreen('roulette')" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-black whitespace-nowrap bg-slate-950/90 text-amber-200 border border-amber-400/45 hover:border-cyan-300">🎡 ネオンルーレット</button>
+            <button type="button" data-nav="rules" onclick="switchScreen('rules')" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-black whitespace-nowrap bg-slate-950/90 text-emerald-200 border border-emerald-400/45 hover:border-pink-400">📖 全8種ルール説明</button>
+            <button type="button" data-nav="daifugo" onclick="launchGameArena('daifugo')" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-black whitespace-nowrap bg-slate-950/85 text-sky-200 border border-cyan-400/30">👑 大富豪</button>
+            <button type="button" data-nav="oldmaid" onclick="launchGameArena('oldmaid')" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-black whitespace-nowrap bg-slate-950/85 text-sky-200 border border-cyan-400/30">🃏 ババ抜き</button>
+            <button type="button" data-nav="jijinuki" onclick="launchGameArena('jijinuki')" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-black whitespace-nowrap bg-slate-950/85 text-sky-200 border border-cyan-400/30">🕵️ ジジ抜き</button>
+            <button type="button" data-nav="blackjack" onclick="launchGameArena('blackjack')" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-black whitespace-nowrap bg-slate-950/85 text-sky-200 border border-cyan-400/30">🎰 ブラックジャック</button>
+            <button type="button" data-nav="sevens" onclick="launchGameArena('sevens')" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-black whitespace-nowrap bg-slate-950/85 text-sky-200 border border-cyan-400/30">7️⃣ 七並べ</button>
+            <button type="button" data-nav="speed" onclick="launchGameArena('speed')" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-black whitespace-nowrap bg-slate-950/85 text-sky-200 border border-cyan-400/30">⚡ スピード</button>
+            <button type="button" data-nav="highlow" onclick="launchGameArena('highlow')" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-black whitespace-nowrap bg-slate-950/85 text-sky-200 border border-cyan-400/30">📈 ハイ＆ロー</button>
+            <button type="button" data-nav="memory" onclick="launchGameArena('memory')" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-black whitespace-nowrap bg-slate-950/85 text-sky-200 border border-cyan-400/30">🧠 神経衰弱</button>
+        </nav>
+    </header>
+
+    <!-- 専用対局モード用トップバー（トランプゲーム起動時に表示） -->
+    <header id="game-arena-header" class="hidden sticky top-0 z-30 bg-[#030816]/95 backdrop-blur-xl border-b border-pink-400/50 shadow-[0_4px_24px_rgba(244,114,182,0.25)]">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <button type="button" onclick="switchScreen('lobby')" class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-400/60 text-cyan-200 font-black text-xs flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-arrow-left"></i> ロビーへ戻る
+                </button>
+                <div>
+                    <div class="font-cyber text-[9px] font-black text-pink-400 tracking-[0.22em]">DEDICATED CARD ARENA // LIVE MATCH</div>
+                    <div id="arena-header-title" class="text-sm sm:text-base font-black text-white">👑 大富豪 専用対局ページ</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <div class="hidden sm:flex items-center gap-1.5 bg-slate-950/90 border border-cyan-400/40 rounded-xl px-2.5 py-1.5">
+                    <span id="arena-pet-exp-label" class="font-cyber text-[10px] font-bold text-cyan-200">LV.1 EXP 20/220</span>
+                </div>
+                <div class="flex items-center gap-1.5 bg-slate-950/95 border border-pink-400/50 rounded-xl px-3 py-1.5">
+                    <i class="fa-solid fa-coins text-amber-300 text-xs"></i>
+                    <span id="arena-header-coins" class="font-cyber font-black text-xs sm:text-sm text-cyan-200">5,000</span>
+                    <span class="text-[10px] text-pink-400 font-cyber font-black">C</span>
+                </div>
+                <button type="button" onclick="openGameRule(currentArenaGameId)" class="px-3 py-1.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/60 text-amber-200 font-black text-xs transition">
+                    📖 ルール確認
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
+
+        <!-- ロビー画面 -->
+        <section id="view-lobby" class="space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- 左8カラム：GAME HUB（8大カードゲーム） -->
+                <div class="lg:col-span-8 cyber-panel rounded-3xl p-5 sm:p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cyan-400/25 pb-3">
+                        <div>
+                            <div class="font-cyber text-[10px] font-black text-cyan-400 tracking-[0.25em]">GAME HUB // WIN TO GAIN PET EXP</div>
+                            <h1 class="text-lg sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-200 via-white to-pink-300">
+                                サイバー・カードゲームハブ
+                            </h1>
+                        </div>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="switchScreen('roulette')" class="px-3 py-1.5 rounded-xl bg-slate-950 border border-amber-400/50 text-amber-300 font-black text-xs hover:bg-slate-900 transition">
+                                🎡 ルーレット
+                            </button>
+                            <button type="button" onclick="switchScreen('rules')" class="px-3 py-1.5 rounded-xl bg-slate-950 border border-cyan-400/50 text-cyan-200 font-black text-xs hover:bg-slate-900 transition">
+                                📖 ルール一覧
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <button type="button" onclick="launchGameArena('daifugo')" class="cyber-card-hover bg-slate-950/85 border border-pink-400/45 rounded-2xl p-3.5 text-center space-y-2">
+                            <div class="w-11 h-11 mx-auto rounded-xl bg-pink-500/15 border border-pink-400/50 flex items-center justify-center text-2xl shadow-[0_0_14px_rgba(244,114,182,0.35)]">👑</div>
+                            <div class="text-sm font-black text-white">大富豪</div>
+                            <div class="text-[10px] font-cyber text-cyan-300">+80 EXP</div>
+                            <div class="inline-block px-3 py-0.5 rounded-full bg-gradient-to-r from-pink-500 to-cyan-400 text-slate-950 font-cyber text-[10px] font-black">PLAY</div>
+                        </button>
+                        <button type="button" onclick="launchGameArena('oldmaid')" class="cyber-card-hover bg-slate-950/85 border border-pink-400/45 rounded-2xl p-3.5 text-center space-y-2">
+                            <div class="w-11 h-11 mx-auto rounded-xl bg-pink-500/15 border border-pink-400/50 flex items-center justify-center text-2xl shadow-[0_0_14px_rgba(244,114,182,0.35)]">🃏</div>
+                            <div class="text-sm font-black text-white">ババ抜き</div>
+                            <div class="text-[10px] font-cyber text-cyan-300">+65 EXP</div>
+                            <div class="inline-block px-3 py-0.5 rounded-full bg-gradient-to-r from-pink-500 to-cyan-400 text-slate-950 font-cyber text-[10px] font-black">PLAY</div>
+                        </button>
+                        <button type="button" onclick="launchGameArena('blackjack')" class="cyber-card-hover bg-slate-950/85 border border-emerald-400/45 rounded-2xl p-3.5 text-center space-y-2">
+                            <div class="w-11 h-11 mx-auto rounded-xl bg-emerald-500/15 border border-emerald-400/50 flex items-center justify-center text-2xl shadow-[0_0_14px_rgba(52,211,153,0.35)]">🎰</div>
+                            <div class="text-sm font-black text-white">ブラックジャック</div>
+                            <div class="text-[10px] font-cyber text-cyan-300">+65 EXP</div>
+                            <div class="inline-block px-3 py-0.5 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-cyber text-[10px] font-black">PLAY</div>
+                        </button>
+                        <button type="button" onclick="launchGameArena('sevens')" class="cyber-card-hover bg-slate-950/85 border border-amber-400/45 rounded-2xl p-3.5 text-center space-y-2">
+                            <div class="w-11 h-11 mx-auto rounded-xl bg-amber-500/15 border border-amber-400/50 flex items-center justify-center text-2xl shadow-[0_0_14px_rgba(251,191,36,0.35)]">7️⃣</div>
+                            <div class="text-sm font-black text-white">七並べ</div>
+                            <div class="text-[10px] font-cyber text-cyan-300">+75 EXP</div>
+                            <div class="inline-block px-3 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-pink-500 text-slate-950 font-cyber text-[10px] font-black">PLAY</div>
+                        </button>
+                        <button type="button" onclick="launchGameArena('speed')" class="cyber-card-hover bg-slate-950/85 border border-cyan-400/45 rounded-2xl p-3.5 text-center space-y-2">
+                            <div class="w-11 h-11 mx-auto rounded-xl bg-cyan-500/15 border border-cyan-400/50 flex items-center justify-center text-2xl shadow-[0_0_14px_rgba(34,211,238,0.35)]">⚡</div>
+                            <div class="text-sm font-black text-white">スピード</div>
+                            <div class="text-[10px] font-cyber text-cyan-300">+70 EXP</div>
+                            <div class="inline-block px-3 py-0.5 rounded-full bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 font-cyber text-[10px] font-black">PLAY</div>
+                        </button>
+                        <button type="button" onclick="launchGameArena('highlow')" class="cyber-card-hover bg-slate-950/85 border border-cyan-400/45 rounded-2xl p-3.5 text-center space-y-2">
+                            <div class="w-11 h-11 mx-auto rounded-xl bg-cyan-500/15 border border-cyan-400/50 flex items-center justify-center text-2xl shadow-[0_0_14px_rgba(34,211,238,0.35)]">📈</div>
+                            <div class="text-sm font-black text-white">ハイ＆ロー</div>
+                            <div class="text-[10px] font-cyber text-cyan-300">+20~ EXP</div>
+                            <div class="inline-block px-3 py-0.5 rounded-full bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 font-cyber text-[10px] font-black">PLAY</div>
+                        </button>
+                        <button type="button" onclick="launchGameArena('memory')" class="cyber-card-hover bg-slate-950/85 border border-cyan-400/45 rounded-2xl p-3.5 text-center space-y-2">
+                            <div class="w-11 h-11 mx-auto rounded-xl bg-cyan-500/15 border border-cyan-400/50 flex items-center justify-center text-2xl shadow-[0_0_14px_rgba(34,211,238,0.35)]">🧠</div>
+                            <div class="text-sm font-black text-white">神経衰弱</div>
+                            <div class="text-[10px] font-cyber text-cyan-300">+60 EXP</div>
+                            <div class="inline-block px-3 py-0.5 rounded-full bg-gradient-to-r from-cyan-400 to-purple-400 text-slate-950 font-cyber text-[10px] font-black">PLAY</div>
+                        </button>
+                        <button type="button" onclick="launchGameArena('jijinuki')" class="cyber-card-hover bg-slate-950/85 border border-amber-400/45 rounded-2xl p-3.5 text-center space-y-2">
+                            <div class="w-11 h-11 mx-auto rounded-xl bg-amber-500/15 border border-amber-400/50 flex items-center justify-center text-2xl shadow-[0_0_14px_rgba(251,191,36,0.35)]">🕵️</div>
+                            <div class="text-sm font-black text-white">ジジ抜き</div>
+                            <div class="text-[10px] font-cyber text-cyan-300">+65 EXP</div>
+                            <div class="inline-block px-3 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-pink-500 text-slate-950 font-cyber text-[10px] font-black">PLAY</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 右4カラム：PET SHOWCASE（ホログラム投影カプセル） -->
+                <div class="lg:col-span-4 cyber-panel rounded-3xl p-5 flex flex-col justify-between items-center text-center space-y-3">
+                    <div class="w-full flex items-center justify-between border-b border-pink-400/25 pb-2">
+                        <span class="font-cyber text-[10px] font-black text-pink-300 tracking-widest">PET SHOWCASE</span>
+                        <span id="lobby-pet-no" class="font-cyber text-xs font-black text-cyan-300">No.9 // LV.1</span>
+                    </div>
+
+                    <div id="lobby-pet-name" class="text-base sm:text-lg font-black text-white neon-text-pink">
+                        ネオン・フォックス
+                    </div>
+
+                    <!-- ホログラム円柱カプセル -->
+                    <div onclick="switchScreen('petlab')" class="relative w-52 h-52 rounded-3xl holo-capsule flex flex-col items-center justify-center cursor-pointer group overflow-hidden">
+                        <div class="w-36 h-36 holo-pet-float z-10" id="lobby-pet-svg"></div>
+                        <div class="w-36 h-6 rounded-full holo-ring mt-1"></div>
+                        <div id="lobby-pet-stage-badge" class="absolute top-2 right-2 text-[9px] font-cyber font-black px-2 py-0.5 rounded-full bg-slate-950/80 border border-cyan-400/50 text-cyan-200">
+                            進化まで Lv.5
+                        </div>
+                    </div>
+
+                    <!-- ロビーEXPゲージ -->
+                    <div class="w-full space-y-1">
+                        <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden border border-cyan-400/35">
+                            <div id="lobby-exp-bar" class="h-full bg-gradient-to-r from-cyan-400 to-pink-500 transition-all duration-300" style="width: 9%;"></div>
+                        </div>
+                        <div id="lobby-exp-text" class="text-[10px] font-cyber font-bold text-cyan-200">EXP: 20 / 220（Lv.5到達で進化！1Lvごとに必要EXP増加）</div>
+                    </div>
+
+                    <div id="lobby-pet-bonus" class="text-xs font-black text-amber-300">
+                        👑 パートナー効果：【獲得チップ +15%】
+                    </div>
+
+                    <div class="w-full grid grid-cols-2 gap-2 pt-1">
+                        <button type="button" onclick="switchScreen('petlab')" class="py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-pink-500 text-slate-950 font-black text-xs shadow hover:brightness-110 transition">
+                            ⚡ 進化ラボ
+                        </button>
+                        <button type="button" onclick="switchScreen('rules')" class="py-2 rounded-xl bg-slate-950 border border-cyan-400/50 text-cyan-200 font-black text-xs hover:bg-slate-900 transition">
+                            📖 ルール一覧
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ペット進化ラボ画面 -->
+        <section id="view-petlab" class="hidden space-y-5">
+            <div class="cyber-panel rounded-3xl p-5 sm:p-6 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-pink-400/25 pb-3">
+                    <div>
+                        <div class="font-cyber text-[10px] font-black text-pink-400 tracking-[0.2em]">PET EVOLUTION LAB</div>
+                        <h2 class="text-xl sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-300 via-white to-cyan-300">
+                            🐾 サイバー・ペット進化ラボ
+                        </h2>
+                    </div>
+                    <span class="px-3 py-1.5 rounded-xl bg-slate-950 border border-cyan-400/40 text-xs font-black text-cyan-200">
+                        現在の相棒: <span id="petlab-active-name" class="text-pink-300">ネオン・フォックス</span>
+                    </span>
+                </div>
+
+                <!-- 相棒ホログラム投影台 -->
+                <div class="bg-slate-950/80 border border-pink-400/40 rounded-2xl p-5 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="flex flex-col sm:flex-row items-center gap-5">
+                        <div class="relative w-44 h-44 rounded-2xl holo-capsule flex flex-col items-center justify-center shrink-0">
+                            <div id="petlab-showcase-svg" class="w-32 h-32 holo-pet-float"></div>
+                            <div class="w-28 h-4 rounded-full holo-ring mt-1"></div>
+                        </div>
+                        <div class="space-y-1.5 text-center sm:text-left">
+                            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                                <span id="petlab-showcase-no" class="font-cyber text-xs font-black text-cyan-300">No.9</span>
+                                <span id="petlab-showcase-name" class="text-lg sm:text-xl font-black text-white">ネオン・フォックス</span>
+                                <span id="petlab-showcase-stage" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-pink-500/25 text-pink-200 border border-pink-400/40">Lv.1 成長形態</span>
+                            </div>
+                            <div id="petlab-showcase-desc" class="text-xs text-sky-100/85">
+                                光の尾を揺らしカードの流れを読むサイバー狐の精霊。（獲得チップ +15%）
+                            </div>
+                            <div class="w-60 mx-auto sm:mx-0 bg-slate-900 rounded-full h-2.5 overflow-hidden border border-cyan-400/35 mt-2">
+                                <div id="petlab-exp-bar" class="h-full bg-gradient-to-r from-cyan-400 to-pink-500 transition-all duration-300" style="width: 9%;"></div>
+                            </div>
+                            <div id="petlab-exp-text" class="text-[11px] font-cyber font-bold text-cyan-200">EXP: 20 / 220（進化目標 Lv.5／高レベルほど必要EXPが大幅増加）</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-2.5">
+                        <button type="button" onclick="petFeedExp()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 font-black text-xs shadow hover:brightness-110 transition">
+                            ⚡ エネルギー注入 (2,000 C)
+                        </button>
+                        <button type="button" onclick="petEvolveActive()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-amber-400 text-slate-950 font-black text-xs shadow hover:brightness-110 transition">
+                            ✨ 即時究極進化 (10,000 C)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-2.5">
+                    <div class="text-xs font-black text-cyan-200">📋 サイバー・スピリット図鑑（クリックで相棒切替）</div>
+                    <div id="petlab-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ネオンルーレット画面（わかりやすく改善） -->
+        <section id="view-roulette" class="hidden space-y-5">
+            <div class="cyber-panel rounded-3xl p-5 sm:p-6 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-400/25 pb-3">
+                    <div>
+                        <div class="font-cyber text-[10px] font-black text-amber-300 tracking-[0.25em]">NEON ROULETTE // SIMPLE & CLEAR</div>
+                        <h2 class="text-xl sm:text-2xl font-black text-white">🎡 サイバー・ネオンルーレット</h2>
+                        <p class="text-xs text-sky-100/80 mt-0.5">
+                            ① 賭け金を選ぶ → ② 当たると思う色（CYAN / PINK / GOLD）を押すだけでスピン開始！
+                        </p>
+                    </div>
+                    <div class="bg-slate-950/90 border border-cyan-400/35 rounded-2xl px-3.5 py-2 text-right">
+                        <div class="text-[10px] font-cyber text-cyan-300">CURRENT BET</div>
+                        <div id="roulette-current-bet-label" class="font-cyber text-sm font-black text-amber-300">2,000 C</div>
+                    </div>
+                </div>
+
+                <!-- ステップ1：賭け金セレクト -->
+                <div class="bg-slate-950/75 border border-cyan-400/30 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+                    <div class="text-xs font-black text-cyan-200">
+                        ① 賭け金を選択：
+                    </div>
+                    <div class="flex flex-wrap gap-2" id="roulette-stake-buttons">
+                        <button type="button" data-stake="1000" onclick="setRouletteStake(1000)" class="roulette-stake-btn px-3.5 py-1.5 rounded-xl font-cyber text-xs font-black border border-cyan-400/35 bg-slate-900 text-sky-200 hover:border-cyan-300 transition">1,000 C</button>
+                        <button type="button" data-stake="2000" onclick="setRouletteStake(2000)" class="roulette-stake-btn px-3.5 py-1.5 rounded-xl font-cyber text-xs font-black border border-amber-300 bg-amber-400/20 text-amber-200 transition">2,000 C</button>
+                        <button type="button" data-stake="5000" onclick="setRouletteStake(5000)" class="roulette-stake-btn px-3.5 py-1.5 rounded-xl font-cyber text-xs font-black border border-cyan-400/35 bg-slate-900 text-sky-200 hover:border-cyan-300 transition">5,000 C</button>
+                    </div>
+                </div>
+
+                <!-- 中央：ホイール＆配当早見表 -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                    <div class="lg:col-span-5 flex flex-col items-center justify-center space-y-3 bg-slate-950/70 border border-cyan-400/30 rounded-2xl p-5">
+                        <div class="text-[11px] font-black text-amber-300">▼ POINTER ▼</div>
+                        <div class="relative w-48 h-48 rounded-full border-4 border-cyan-400 shadow-[0_0_32px_rgba(34,211,238,0.5),inset_0_0_24px_rgba(244,114,182,0.5)] flex items-center justify-center bg-slate-950">
+                            <div id="roulette-wheel-inner" class="w-36 h-36 rounded-full border-2 border-dashed border-pink-400 flex flex-col items-center justify-center transition-transform duration-1000 ease-out">
+                                <span id="roulette-center-icon" class="text-3xl">💎</span>
+                                <span id="roulette-result-label" class="font-cyber text-xs font-black text-amber-300 mt-1">READY</span>
+                            </div>
+                        </div>
+                        <div id="roulette-status-banner" class="text-xs font-black text-cyan-200 text-center min-h-[20px]">
+                            色ボタンを押すとルーレットが回ります
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-4">
+                        <!-- 配当＆確率ガイド -->
+                        <div class="grid grid-cols-3 gap-2.5 text-center">
+                            <div class="bg-cyan-500/10 border border-cyan-400/40 rounded-2xl p-3">
+                                <div class="text-xs font-black text-cyan-300">🔵 CYAN</div>
+                                <div class="font-cyber text-base font-black text-white mt-0.5">2.0倍</div>
+                                <div class="text-[10px] text-cyan-200/75">確率 約44%</div>
+                            </div>
+                            <div class="bg-pink-500/10 border border-pink-400/40 rounded-2xl p-3">
+                                <div class="text-xs font-black text-pink-300">🌸 PINK</div>
+                                <div class="font-cyber text-base font-black text-white mt-0.5">2.0倍</div>
+                                <div class="text-[10px] text-pink-200/75">確率 約44%</div>
+                            </div>
+                            <div class="bg-amber-500/10 border border-amber-400/45 rounded-2xl p-3">
+                                <div class="text-xs font-black text-amber-300">👑 GOLD</div>
+                                <div class="font-cyber text-base font-black text-white mt-0.5">5.0倍</div>
+                                <div class="text-[10px] text-amber-200/75">確率 約12%</div>
+                            </div>
+                        </div>
+
+                        <!-- ステップ2：色を選んでスピン -->
+                        <div class="space-y-2">
+                            <div class="text-xs font-black text-white">② 予想する色を選んでスピン：</div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <button type="button" onclick="spinNeonRoulette('CYAN')" class="roulette-spin-btn py-3 px-4 rounded-2xl bg-gradient-to-r from-cyan-400 to-sky-500 text-slate-950 font-black text-xs sm:text-sm shadow hover:brightness-110 transition">
+                                    🔵 CYAN<br><span class="text-[11px]">払戻 <span class="roulette-payout-preview" data-mult="2">4,000 C</span></span>
+                                </button>
+                                <button type="button" onclick="spinNeonRoulette('PINK')" class="roulette-spin-btn py-3 px-4 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-black text-xs sm:text-sm shadow hover:brightness-110 transition">
+                                    🌸 PINK<br><span class="text-[11px]">払戻 <span class="roulette-payout-preview" data-mult="2">4,000 C</span></span>
+                                </button>
+                                <button type="button" onclick="spinNeonRoulette('GOLD')" class="roulette-spin-btn py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-300 to-yellow-500 text-slate-950 font-black text-xs sm:text-sm shadow hover:brightness-110 transition">
+                                    👑 GOLD<br><span class="text-[11px]">払戻 <span class="roulette-payout-preview" data-mult="5">10,000 C</span></span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 最近の出目履歴 -->
+                        <div class="bg-slate-950/75 border border-cyan-400/25 rounded-2xl p-3 space-y-1.5">
+                            <div class="text-[11px] font-black text-cyan-200">🕒 最近のルーレット結果</div>
+                            <div id="roulette-history" class="flex flex-wrap gap-1.5 text-xs font-black text-slate-400">
+                                <span>まだ履歴はありません</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- トランプゲーム ルール説明画面 -->
+        <section id="view-rules" class="hidden space-y-5">
+            <div class="cyber-panel rounded-3xl p-5 sm:p-6 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cyan-400/25 pb-3">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-pink-300 to-amber-300">
+                            📖 全8種トランプゲーム ルール説明
+                        </h2>
+                        <p class="text-xs text-sky-100/80 mt-0.5">
+                            各ゲームの勝利条件・基本ルール・遊び方のポイントをまとめました。対戦勝利でペットの経験値も貯まります！
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5" id="rules-filter-buttons"></div>
+                </div>
+                <div id="rules-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+        </section>
+
+        <!-- 大富豪 -->
+        <section id="view-daifugo" class="hidden space-y-4">
+            <div class="cyber-panel rounded-3xl p-4 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-lg sm:text-xl font-black text-white">👑 大富豪</h2>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="openGameRule('daifugo')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-300/45 text-amber-200 font-black text-xs">📖 ルール</button>
+                        <button type="button" onclick="dfStartGame()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-pink-500 text-slate-950 font-black text-xs">🔄 新規対局</button>
+                    </div>
+                </div>
+                <div id="df-status-text" class="text-xs sm:text-sm font-black text-amber-200">対局準備完了</div>
+                <div id="df-cpu-area" class="grid grid-cols-3 gap-2.5"></div>
+                <div class="bg-black/45 border border-cyan-400/30 rounded-2xl p-4 min-h-[110px] flex flex-col items-center justify-center">
+                    <div class="text-[11px] font-black text-cyan-200/75 mb-2">現在の場</div>
+                    <div id="df-field-cards" class="flex flex-wrap items-center justify-center gap-2"></div>
+                </div>
+                <div class="bg-black/45 border border-cyan-400/30 rounded-2xl p-3.5 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-black text-white">🖐 あなたの手札</span>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="dfPlaySelected()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-black text-xs">カードを出す</button>
+                            <button type="button" onclick="dfPassTurn()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-cyan-400/40 text-white font-black text-xs">パス</button>
+                        </div>
+                    </div>
+                    <div id="df-player-hand" class="flex flex-wrap gap-1.5"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ババ抜き / ジジ抜き -->
+        <section id="view-pairgame" class="hidden space-y-4">
+            <div class="cyber-panel rounded-3xl p-4 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 id="pg-title" class="text-lg sm:text-xl font-black text-white">🃏 ババ抜き</h2>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="openGameRule(pgState.mode)" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-300/45 text-amber-200 font-black text-xs">📖 ルール</button>
+                        <button type="button" onclick="pgStartGame(pgState.mode)" class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-pink-500 text-slate-950 font-black text-xs">🔄 新規対局</button>
+                    </div>
+                </div>
+                <div id="pg-status-text" class="text-xs sm:text-sm font-black text-amber-200">対局準備完了</div>
+                <div id="pg-cpu-area" class="grid grid-cols-1 md:grid-cols-3 gap-2.5"></div>
+                <div class="bg-black/45 border border-cyan-400/30 rounded-2xl p-3.5 space-y-2">
+                    <div class="text-xs font-black text-white">🖐 あなたの手札</div>
+                    <div id="pg-player-hand" class="flex flex-wrap gap-1.5"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ブラックジャック -->
+        <section id="view-blackjack" class="hidden space-y-4">
+            <div class="cyber-panel rounded-3xl p-4 sm:p-6 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-lg sm:text-xl font-black text-white">🎰 ブラックジャック</h2>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="openGameRule('blackjack')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-300/45 text-amber-200 font-black text-xs">📖 ルール</button>
+                        <button type="button" onclick="bjStartGame()" class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-pink-500 text-slate-950 font-black text-xs">🔄 新規対局</button>
+                    </div>
+                </div>
+                <div id="bj-status-text" class="text-xs sm:text-sm font-black text-amber-200">対局準備完了</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-black/45 border border-cyan-400/30 rounded-2xl p-4 space-y-2">
+                        <div class="flex justify-between text-xs font-black"><span class="text-pink-300">🎩 ディーラー</span><span id="bj-dealer-score" class="text-amber-300">スコア: ?</span></div>
+                        <div id="bj-dealer-hand" class="flex flex-wrap gap-2 min-h-[98px]"></div>
+                    </div>
+                    <div class="bg-black/45 border border-cyan-400/30 rounded-2xl p-4 space-y-2">
+                        <div class="flex justify-between text-xs font-black"><span class="text-cyan-300">🖐 あなた</span><span id="bj-player-score" class="text-amber-300">スコア: 0</span></div>
+                        <div id="bj-player-hand" class="flex flex-wrap gap-2 min-h-[98px]"></div>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <button type="button" onclick="bjHit()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-black text-xs sm:text-sm">ヒット（引く）</button>
+                    <button type="button" onclick="bjStand()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950 font-black text-xs sm:text-sm">スタンド（勝負）</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 七並べ -->
+        <section id="view-sevens" class="hidden space-y-4">
+            <div class="cyber-panel rounded-3xl p-4 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-lg sm:text-xl font-black text-white">7️⃣ 七並べ</h2>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="openGameRule('sevens')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-300/45 text-amber-200 font-black text-xs">📖 ルール</button>
+                        <button type="button" onclick="svStartGame()" class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-pink-500 text-slate-950 font-black text-xs">🔄 新規対局</button>
+                    </div>
+                </div>
+                <div id="sv-status-text" class="text-xs sm:text-sm font-black text-amber-200">対局準備完了</div>
+                <div id="sv-cpu-area" class="grid grid-cols-3 gap-2"></div>
+                <div id="sv-board" class="bg-black/50 border border-cyan-400/30 rounded-2xl p-3 space-y-1.5 overflow-x-auto"></div>
+                <div class="bg-black/45 border border-cyan-400/30 rounded-2xl p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-black text-white">🖐 あなたの手札</span>
+                        <button type="button" onclick="svPassTurn()" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-cyan-400/40 text-xs font-black text-white">パス</button>
+                    </div>
+                    <div id="sv-player-hand" class="flex flex-wrap gap-1.5"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- スピード -->
+        <section id="view-speed" class="hidden space-y-4">
+            <div class="cyber-panel rounded-3xl p-4 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-lg sm:text-xl font-black text-white">⚡ スピード</h2>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-black text-pink-200">CPU残枚数: <span id="sp-cpu-count" class="font-cyber text-amber-300">26 枚</span></span>
+                        <button type="button" onclick="openGameRule('speed')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-300/45 text-amber-200 font-black text-xs">📖 ルール</button>
+                        <button type="button" onclick="spStartGame()" class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-pink-500 text-slate-950 font-black text-xs">🔄 新規対局</button>
+                    </div>
+                </div>
+                <div id="sp-status-text" class="text-xs sm:text-sm font-black text-amber-200">対局準備完了</div>
+                <div class="bg-black/50 border border-cyan-400/30 rounded-2xl p-4 flex flex-col items-center gap-3">
+                    <div class="flex items-center justify-center gap-6">
+                        <div class="text-center space-y-1">
+                            <div class="text-[10px] font-black text-cyan-300">左の台札 [Q]</div>
+                            <div id="sp-center-0"></div>
+                        </div>
+                        <div class="text-center space-y-1">
+                            <div class="text-[10px] font-black text-pink-300">右の台札 [W]</div>
+                            <div id="sp-center-1"></div>
+                        </div>
+                    </div>
+                    <button type="button" id="btn-sp-flip" onclick="spFlipNewCenter()" class="px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-amber-300/40 text-xs font-black text-amber-200 transition">
+                        🔄 台札をめくる [Space]
+                    </button>
+                </div>
+                <div class="bg-black/45 border border-cyan-400/30 rounded-2xl p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between text-xs font-black">
+                        <span class="text-white">🖐 あなたの手札</span>
+                        <span id="sp-player-deck-count" class="text-cyan-300 font-cyber">残り山札: 22枚</span>
+                    </div>
+                    <div id="sp-player-hand" class="flex flex-wrap justify-center gap-2 min-h-[98px]"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ハイ＆ロー -->
+        <section id="view-highlow" class="hidden space-y-4">
+            <div class="cyber-panel rounded-3xl p-4 sm:p-6 space-y-5 text-center">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-lg sm:text-xl font-black text-white">📈 ハイ＆ロー</h2>
+                    <div class="flex items-center gap-2">
+                        <span id="hl-streak-badge" class="px-3 py-1 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-200 font-black text-xs">🔥 0連勝</span>
+                        <button type="button" onclick="openGameRule('highlow')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-300/45 text-amber-200 font-black text-xs">📖 ルール</button>
+                        <button type="button" onclick="hlStartGame()" class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-pink-500 text-slate-950 font-black text-xs">🔄 リセット</button>
+                    </div>
+                </div>
+                <div id="hl-status-text" class="text-xs sm:text-sm font-black text-amber-200">対局準備完了</div>
+                <div class="flex items-center justify-center gap-8 py-4">
+                    <div class="space-y-1.5">
+                        <div class="text-[11px] font-black text-cyan-300">現在のカード</div>
+                        <div id="hl-current-card" class="flex justify-center"></div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="text-[11px] font-black text-pink-300">次のカード</div>
+                        <div id="hl-next-card" class="flex justify-center"></div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button type="button" onclick="hlGuess('high')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-amber-400 text-slate-950 font-black text-xs sm:text-sm">⬆️ HIGH（高い）</button>
+                    <button type="button" onclick="hlGuess('low')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-black text-xs sm:text-sm">⬇️ LOW（低い）</button>
+                    <button type="button" onclick="hlCashOut()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 font-black text-xs sm:text-sm">💰 賞金を受け取る</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 神経衰弱 -->
+        <section id="view-memory" class="hidden space-y-4">
+            <div class="cyber-panel rounded-3xl p-4 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-lg sm:text-xl font-black text-white">🧠 神経衰弱バトル</h2>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="memUseScanSkill()" class="px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 font-black text-xs">👁️ 再スキャン</button>
+                        <button type="button" onclick="openGameRule('memory')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-300/45 text-amber-200 font-black text-xs">📖 ルール</button>
+                        <button type="button" onclick="memStartGame()" class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-pink-500 text-slate-950 font-black text-xs">🔄 新規対局</button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between bg-black/45 border border-cyan-400/30 rounded-2xl px-4 py-2 text-xs font-black">
+                    <span class="text-cyan-300">あなた: <span id="mem-player-pts" class="font-cyber text-white">0 PTS</span></span>
+                    <span class="text-amber-300">残り: <span id="mem-rem-pairs" class="font-cyber">10 ペア</span></span>
+                    <span class="text-pink-300">CPU: <span id="mem-cpu-pts" class="font-cyber text-white">0 PTS</span></span>
+                </div>
+                <div id="mem-status-text" class="text-xs sm:text-sm font-black text-amber-200">対局準備完了</div>
+                <div id="mem-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-2 justify-items-center bg-black/40 border border-cyan-400/25 rounded-2xl p-3"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- トースト通知エリア -->
+    <div id="toast-box" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- フッター -->
+    <footer class="relative z-10 text-center py-4 text-[11px] font-cyber text-cyan-300/60 border-t border-cyan-400/20">
+        CYBER CARD LOUNGE // NEON HOLOGRAPHIC ARENA
+    </footer>
+
+    <script>
+        function el(id) { return document.getElementById(id); }
+        function setText(id, text) { const n = el(id); if (n) n.textContent = text; }
+        function setHTML(id, html) { const n = el(id); if (n) n.innerHTML = html; }
+
+        const CARD_GAME_IDS = ['daifugo', 'oldmaid', 'jijinuki', 'blackjack', 'sevens', 'speed', 'highlow', 'memory'];
+        const GAME_ARENA_TITLES = {
+            daifugo: '👑 大富豪 専用対局ページ',
+            oldmaid: '🃏 ババ抜き 専用対局ページ',
+            jijinuki: '🕵️ ジジ抜き 専用対局ページ',
+            blackjack: '🎰 ブラックジャック 専用対局ページ',
+            sevens: '7️⃣ 七並べ 専用対局ページ',
+            speed: '⚡ スピード 専用対局ページ',
+            highlow: '📈 ハイ＆ロー 専用対局ページ',
+            memory: '🧠 神経衰弱バトル 専用対局ページ'
+        };
+        let currentArenaGameId = 'daifugo';
+
+        function switchScreen(screenName) {
+            ['lobby', 'petlab', 'roulette', 'rules', 'daifugo', 'pairgame', 'blackjack', 'sevens', 'speed', 'highlow', 'memory'].forEach(function (id) {
+                const v = el('view-' + id);
+                if (v) v.classList.add('hidden');
+            });
+
+            const isDedicatedGame = CARD_GAME_IDS.includes(screenName);
+            const mainHeader = el('main-site-header');
+            const arenaHeader = el('game-arena-header');
+            if (mainHeader && arenaHeader) {
+                if (isDedicatedGame) {
+                    currentArenaGameId = screenName;
+                    mainHeader.classList.add('hidden');
+                    arenaHeader.classList.remove('hidden');
+                    setText('arena-header-title', GAME_ARENA_TITLES[screenName] || '専用対局ページ');
+                    if (typeof appState !== 'undefined') {
+                        setText('arena-header-coins', appState.coins.toLocaleString());
+                    }
+                } else {
+                    arenaHeader.classList.add('hidden');
+                    mainHeader.classList.remove('hidden');
+                }
+            }
+
+            const targetId = (screenName === 'oldmaid' || screenName === 'jijinuki') ? 'pairgame' : screenName;
+            const targetEl = el('view-' + targetId);
+            if (targetEl) targetEl.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-pill').forEach(function (btn) {
+                const isActive = btn.dataset.nav === screenName;
+                btn.classList.toggle('bg-gradient-to-r', isActive);
+                btn.classList.toggle('from-cyan-500', isActive);
+                btn.classList.toggle('to-pink-500', isActive);
+                btn.classList.toggle('text-white', isActive);
+                btn.classList.toggle('shadow', isActive);
+            });
+
+            if (screenName === 'petlab' && typeof renderPetLab === 'function') renderPetLab();
+            if (screenName === 'rules' && typeof renderRulesScreen === 'function') renderRulesScreen();
+            if (screenName === 'roulette' && typeof updateRouletteUI === 'function') updateRouletteUI();
+            try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+        }
+        window.switchScreen = switchScreen;
+
+        function launchGameArena(gameId) {
+            switchScreen(gameId);
+            if (gameId === 'daifugo' && typeof dfStartGame === 'function') dfStartGame();
+            else if (gameId === 'oldmaid' && typeof pgStartGame === 'function') pgStartGame('oldmaid');
+            else if (gameId === 'jijinuki' && typeof pgStartGame === 'function') pgStartGame('jijinuki');
+            else if (gameId === 'blackjack' && typeof bjStartGame === 'function') bjStartGame();
+            else if (gameId === 'sevens' && typeof svStartGame === 'function') svStartGame();
+            else if (gameId === 'speed' && typeof spStartGame === 'function') spStartGame();
+            else if (gameId === 'highlow' && typeof hlStartGame === 'function') hlStartGame();
+            else if (gameId === 'memory' && typeof memStartGame === 'function') memStartGame();
+        }
+        window.launchGameArena = launchGameArena;
+
+        /* ==================== サイバー・ホログラムペットSVGビルダー ==================== */
+        function getCyberPetSVG(species, evolved) {
+            const isEvo = Boolean(evolved);
+            const uid = species + '_' + (isEvo ? 'ev' : 'bs');
+            const cPrimary = isEvo ? '#f472b6' : '#22d3ee';
+            const cSecondary = isEvo ? '#fde047' : '#e879f9';
+            const cCore = isEvo ? '#ffffff' : '#67e8f9';
+
+            const defs = `
+                <defs>
+                    <linearGradient id="grad_body_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#0f172a"/>
+                        <stop offset="50%" stop-color="#1e1b4b"/>
+                        <stop offset="100%" stop-color="#090d16"/>
+                    </linearGradient>
+                    <linearGradient id="grad_neon_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="${cPrimary}"/>
+                        <stop offset="100%" stop-color="${cSecondary}"/>
+                    </linearGradient>
+                    <filter id="glow_${uid}" x="-25%" y="-25%" width="150%" height="150%">
+                        <feGaussianBlur stdDeviation="2.2" result="blur"/>
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+            `;
+
+            const holoGrid = `
+                <circle cx="50" cy="52" r="45" fill="none" stroke="${cPrimary}" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.55"/>
+                <circle cx="50" cy="52" r="38" fill="none" stroke="${cSecondary}" stroke-width="1.2" stroke-dasharray="10 4 2 4" opacity="0.7"/>
+                ${isEvo ? `
+                    <polygon points="50,2 53,9 47,9" fill="${cSecondary}" filter="url(#glow_${uid})"/>
+                    <path d="M18 22 L26 26 M82 22 L74 26 M14 52 L22 52 M86 52 L78 52" stroke="${cSecondary}" stroke-width="1.5" stroke-linecap="round"/>
+                ` : ''}
+            `;
+
+            const shapes = {
+                fox: `
+                    ${defs}${holoGrid}
+                    <g filter="url(#glow_${uid})">
+                        <path d="M58 68 C82 64, 94 42, 86 22 C76 34, 68 48, 56 60 Z" fill="url(#grad_neon_${uid})" opacity="0.8"/>
+                        <path d="M42 68 C18 64, 6 42, 14 22 C24 34, 32 48, 44 60 Z" fill="url(#grad_neon_${uid})" opacity="0.7"/>
+                        ${isEvo ? `
+                            <path d="M62 72 C92 74, 98 54, 92 36 C80 46, 70 56, 60 66 Z" fill="${cSecondary}" opacity="0.88"/>
+                            <path d="M38 72 C8 74, 2 54, 8 36 C20 46, 30 56, 40 66 Z" fill="${cSecondary}" opacity="0.88"/>
+                            <path d="M50 74 C66 88, 84 82, 86 66 C74 68, 62 70, 50 72 Z" fill="${cPrimary}" opacity="0.85"/>
+                        ` : ''}
+                    </g>
+                    <polygon points="28,42 20,10 44,28" fill="url(#grad_body_${uid})" stroke="${cPrimary}" stroke-width="2"/>
+                    <polygon points="29,36 24,18 40,29" fill="url(#grad_neon_${uid})" opacity="0.85"/>
+                    <polygon points="72,42 80,10 56,28" fill="url(#grad_body_${uid})" stroke="${cPrimary}" stroke-width="2"/>
+                    <polygon points="71,36 76,18 60,29" fill="url(#grad_neon_${uid})" opacity="0.85"/>
+                    <polygon points="34,58 66,58 72,84 50,90 28,84" fill="url(#grad_body_${uid})" stroke="${cPrimary}" stroke-width="2"/>
+                    <polygon points="50,62 57,70 50,80 43,70" fill="url(#grad_neon_${uid})" filter="url(#glow_${uid})"/>
+                    <polygon points="50,24 72,38 66,56 50,62 34,56 28,38" fill="url(#grad_body_${uid})" stroke="url(#grad_neon_${uid})" stroke-width="2.4"/>
+                    <path d="M36 36 L46 42 M64 36 L54 42" stroke="${cPrimary}" stroke-width="1.4"/>
+                    <polygon points="36,43 45,45 43,48 35,46" fill="${cCore}" filter="url(#glow_${uid})"/>
+                    <polygon points="64,43 55,45 57,48 65,46" fill="${cCore}" filter="url(#glow_${uid})"/>
+                    <polygon points="50,29 53,35 50,39 47,35" fill="${cSecondary}"/>
+                `,
+                dragon: `
+                    ${defs}${holoGrid}
+                    <g filter="url(#glow_${uid})">
+                        <polygon points="34,46 4,18 14,42 6,54 32,56" fill="url(#grad_body_${uid})" stroke="${cPrimary}" stroke-width="1.8"/>
+                        <polygon points="28,44 10,25 18,44" fill="url(#grad_neon_${uid})" opacity="0.85"/>
+                        <polygon points="66,46 96,18 86,42 94,54 68,56" fill="url(#grad_body_${uid})" stroke="${cPrimary}" stroke-width="1.8"/>
+                        <polygon points="72,44 90,25 82,44" fill="url(#grad_neon_${uid})" opacity="0.85"/>
+                        ${isEvo ? `
+                            <polygon points="30,54 4,62 16,74 34,64" fill="${cSecondary}" opacity="0.8"/>
+                            <polygon points="70,54 96,62 84,74 66,64" fill="${cSecondary}" opacity="0.8"/>
+                        ` : ''}
+                    </g>
+                    <polygon points="38,28 26,6 45,23" fill="url(#grad_neon_${uid})"/>
+                    <polygon points="62,28 74,6 55,23" fill="url(#grad_neon_${uid})"/>
+                    <polygon points="50,22 46,8 50,13 54,8" fill="${cCore}"/>
+                    <polygon points="50,20 70,38 64,66 50,88 36,66 30,38" fill="url(#grad_body_${uid})" stroke="url(#grad_neon_${uid})" stroke-width="2.5"/>
+                    <polygon points="50,48 60,60 50,76 40,60" fill="url(#grad_neon_${uid})" filter="url(#glow_${uid})"/>
+                    <circle cx="50" cy="61" r="4" fill="${cCore}"/>
+                    <polygon points="36,38 46,42 42,45 35,42" fill="${cCore}" filter="url(#glow_${uid})"/>
+                    <polygon points="64,38 54,42 58,45 65,42" fill="${cCore}" filter="url(#glow_${uid})"/>
+                `,
+                wolf: `
+                    ${defs}${holoGrid}
+                    <polygon points="26,42 22,8 45,26" fill="url(#grad_body_${uid})" stroke="${cPrimary}" stroke-width="2"/>
+                    <polygon points="74,42 78,8 55,26" fill="url(#grad_body_${uid})" stroke="${cPrimary}" stroke-width="2"/>
+                    <polygon points="22,58 36,54 34,82 18,74" fill="url(#grad_body_${uid})" stroke="${cSecondary}" stroke-width="1.8"/>
+                    <polygon points="78,58 64,54 66,82 82,74" fill="url(#grad_body_${uid})" stroke="${cSecondary}" stroke-width="1.8"/>
+                    <polygon points="50,22 74,40 66,68 50,82 34,68 26,40" fill="url(#grad_body_${uid})" stroke="url(#grad_neon_${uid})" stroke-width="2.5"/>
+                    <polygon points="50,28 56,38 50,46 44,38" fill="url(#grad_neon_${uid})" filter="url(#glow_${uid})"/>
+                    <polygon points="34,43 46,47 37,50" fill="${cCore}" filter="url(#glow_${uid})"/>
+                    <polygon points="66,43 54,47 63,50" fill="${cCore}" filter="url(#glow_${uid})"/>
+                    <polygon points="44,62 56,62 50,72" fill="${cPrimary}"/>
+                `,
+                phoenix: `
+                    ${defs}${holoGrid}
+                    <g filter="url(#glow_${uid})">
+                        <path d="M36 46 C12 20, 4 36, 8 52 C18 48, 26 52, 34 58 Z" fill="url(#grad_neon_${uid})"/>
+                        <path d="M64 46 C88 20, 96 36, 92 52 C82 48, 74 52, 66 58 Z" fill="url(#grad_neon_${uid})"/>
+                        <path d="M36 66 L50 94 L64 66 L50 76 Z" fill="url(#grad_neon_${uid})"/>
+                    </g>
+                    <polygon points="50,26 42,6 50,15 58,6" fill="${cSecondary}" filter="url(#glow_${uid})"/>
+                    <polygon points="50,24 66,46 58,72 42,72 34,46" fill="url(#grad_body_${uid})" stroke="${cPrimary}" stroke-width="2.4"/>
+                    <circle cx="50" cy="52" r="7" fill="url(#grad_neon_${uid})" filter="url(#glow_${uid})"/>
+                    <polygon points="39,41 46,43 40,45" fill="${cCore}"/>
+                    <polygon points="61,41 54,43 60,45" fill="${cCore}"/>
+                `,
+                cat: `
+                    ${defs}${holoGrid}
+                    <polygon points="26,42 20,12 45,27" fill="url(#grad_body_${uid})" stroke="${cSecondary}" stroke-width="2.2"/>
+                    <polygon points="28,37 24,19 41,28" fill="${cPrimary}" opacity="0.8"/>
+                    <polygon points="74,42 80,12 55,27" fill="url(#grad_body_${uid})" stroke="${cSecondary}" stroke-width="2.2"/>
+                    <polygon points="72,37 76,19 59,28" fill="${cPrimary}" opacity="0.8"/>
+                    <polygon points="34,62 66,62 70,86 30,86" fill="url(#grad_body_${uid})" stroke="${cPrimary}" stroke-width="2"/>
+                    <circle cx="50" cy="66" r="5.5" fill="url(#grad_neon_${uid})" filter="url(#glow_${uid})"/>
+                    <polygon points="50,24 72,38 68,58 50,63 32,58 28,38" fill="url(#grad_body_${uid})" stroke="url(#grad_neon_${uid})" stroke-width="2.4"/>
+                    <ellipse cx="41" cy="44" rx="4" ry="4.5" fill="${cCore}" filter="url(#glow_${uid})"/>
+                    <ellipse cx="59" cy="44" rx="4" ry="4.5" fill="${cCore}" filter="url(#glow_${uid})"/>
+                    <path d="M46 52 L50 55 L54 52" fill="none" stroke="${cSecondary}" stroke-width="2" stroke-linecap="round"/>
+                `,
+                infinity: `
+                    ${defs}${holoGrid}
+                    <g filter="url(#glow_${uid})">
+                        <ellipse cx="50" cy="50" rx="42" ry="15" transform="rotate(-28 50 50)" fill="none" stroke="${cSecondary}" stroke-width="2"/>
+                        <ellipse cx="50" cy="50" rx="42" ry="15" transform="rotate(28 50 50)" fill="none" stroke="${cPrimary}" stroke-width="2"/>
+                        <polygon points="32,42 6,24 18,48" fill="url(#grad_neon_${uid})" opacity="0.85"/>
+                        <polygon points="68,42 94,24 82,48" fill="url(#grad_neon_${uid})" opacity="0.85"/>
+                    </g>
+                    <polygon points="34,34 24,8 45,23" fill="url(#grad_neon_${uid})"/>
+                    <polygon points="66,34 76,8 55,23" fill="url(#grad_neon_${uid})"/>
+                    <polygon points="50,18 70,42 60,82 40,82 30,42" fill="url(#grad_body_${uid})" stroke="${cCore}" stroke-width="2.4"/>
+                    <polygon points="50,48 58,60 50,74 42,60" fill="url(#grad_neon_${uid})" filter="url(#glow_${uid})"/>
+                    <polygon points="38,40 46,42 40,44" fill="${cSecondary}" filter="url(#glow_${uid})"/>
+                    <polygon points="62,40 54,42 60,44" fill="${cSecondary}" filter="url(#glow_${uid})"/>
+                `
+            };
+            return `<svg viewBox="0 0 100 100" class="w-full h-full overflow-visible">${shapes[species] || shapes.fox}</svg>`;
+        }
+
+        const EVO_REQUIRED_LEVEL = 5;
+
+        const appState = {
+            coins: 5000,
+            cardSkin: 'cyber',
+            activePetId: 'fox',
+            pets: [
+                { id: 'fox', no: 'No.9', species: 'fox', baseName: 'ネオン・フォックス', evolvedName: '九尾・フォトンナイン', level: 1, exp: 20, maxExp: 220, evolved: false, bonus: '獲得チップ +15%', desc: '光の尾を揺らしカードの流れを読むサイバー狐の精霊。' },
+                { id: 'dragon', no: 'No.18', species: 'dragon', baseName: 'クリスタル・ワイバーン', evolvedName: '星屑竜・アストラルドラゴ', level: 1, exp: 30, maxExp: 240, evolved: false, bonus: '勝利報酬 +20%', desc: 'ホログラムの翼で勝利を呼び込む高貴な電脳竜。' },
+                { id: 'wolf', no: 'No.12', species: 'wolf', baseName: 'サイバー・ウルフ', evolvedName: '銀狼・フェンリルΩ', level: 1, exp: 15, maxExp: 220, evolved: false, bonus: '大富豪・スピード強化', desc: '鋭い眼光で相手の札を見抜く孤高のホログラム狼。' },
+                { id: 'phoenix', no: 'No.21', species: 'phoenix', baseName: 'ネオン・フェニックス', evolvedName: '不死鳥・ソーラーフレア', level: 1, exp: 10, maxExp: 250, evolved: false, bonus: '連勝ボーナス +25%', desc: 'ピンクと水色の光翼を纏う伝説の電脳不死鳥。' },
+                { id: 'cat', no: 'No.5', species: 'cat', baseName: 'ホロ・リンクス', evolvedName: '星詠み・ルナキャット', level: 1, exp: 35, maxExp: 200, evolved: false, bonus: '神経衰弱ヒント延長', desc: 'ネオン首輪が輝く愛らしいサイバー精霊。' },
+                { id: 'infinity', no: 'No.24', species: 'infinity', baseName: 'プロト・セラフ', evolvedName: '創世神・インフィニティ', level: 1, exp: 0, maxExp: 300, evolved: false, bonus: '全報酬ボーナス +50%', desc: 'ラウンジ最上位の輝きを放つ究極のホログラム神獣。' }
+            ]
+        };
+
+        function getActivePet() {
+            return appState.pets.find(p => p.id === appState.activePetId) || appState.pets[0];
+        }
+
+        function grantPetExp(expAmount, sourceLabel = '対戦勝利') {
+            const pet = getActivePet();
+            if (!pet) return;
+
+            pet.exp += expAmount;
+            let leveledUp = false;
+            let justEvolved = false;
+
+            while (pet.exp >= pet.maxExp) {
+                pet.exp -= pet.maxExp;
+                pet.level += 1;
+                pet.maxExp = Math.round(pet.maxExp * 1.45) + 50;
+                leveledUp = true;
+
+                if (!pet.evolved && pet.level >= EVO_REQUIRED_LEVEL) {
+                    pet.evolved = true;
+                    justEvolved = true;
+                }
+            }
+
+            if (!pet.evolved && pet.level >= 3 && expAmount >= 80 && Math.random() < 0.12) {
+                pet.evolved = true;
+                justEvolved = true;
+            }
+
+            renderPetLab();
+
+            const currentName = pet.evolved ? pet.evolvedName : pet.baseName;
+            if (justEvolved) {
+                showToast(`🌟 究極進化覚醒！！「${pet.baseName}」が「${pet.evolvedName}」へ進化しました！！`);
+            } else if (leveledUp) {
+                showToast(`⬆️ レベルアップ！${currentName} が Lv.${pet.level} に到達！（次のLvまで ${pet.maxExp} EXP）`);
+            } else {
+                showToast(`✨ ${sourceLabel}で ${currentName} が +${expAmount} EXP 獲得（あと ${Math.max(0, pet.maxExp - pet.exp)} EXP）`);
+            }
+        }
+
+        function renderPetLab() {
+            const listBox = el('petlab-list');
+            const active = getActivePet();
+            if (!active) return;
+
+            const displayName = active.evolved ? active.evolvedName : active.baseName;
+            const stageLabel = active.evolved ? `Lv.${active.level} 究極進化` : `Lv.${active.level} 成長形態`;
+            const pct = Math.min(100, Math.round((active.exp / active.maxExp) * 100));
+            const activeSvg = getCyberPetSVG(active.species, active.evolved);
+
+            setText('header-pet-badge', `LV.${active.level} ${displayName}`);
+            setText('arena-pet-exp-label', `LV.${active.level} EXP ${active.exp}/${active.maxExp}`);
+
+            setText('lobby-pet-no', `${active.no} // LV.${active.level}`);
+            setText('lobby-pet-name', displayName);
+            setText('lobby-pet-bonus', `👑 パートナー効果：【${active.bonus}】`);
+            setText('lobby-pet-stage-badge', active.evolved ? '★ 究極進化覚醒済' : `進化まで Lv.${EVO_REQUIRED_LEVEL}`);
+            setHTML('lobby-pet-svg', activeSvg);
+            const lobbyBar = el('lobby-exp-bar');
+            if (lobbyBar) lobbyBar.style.width = `${pct}%`;
+            setText('lobby-exp-text', active.evolved
+                ? `EXP: ${active.exp} / ${active.maxExp}（究極進化覚醒済み！）`
+                : `EXP: ${active.exp} / ${active.maxExp}（Lv.${EVO_REQUIRED_LEVEL}到達で進化！1Lvごとに必要EXP増加）`);
+
+            setText('petlab-active-name', displayName);
+            setText('petlab-showcase-no', active.no);
+            setHTML('petlab-showcase-svg', activeSvg);
+            setText('petlab-showcase-name', displayName);
+            setText('petlab-showcase-stage', stageLabel);
+            setText('petlab-showcase-desc', `${active.desc}（${active.bonus}）`);
+            setText('petlab-exp-text', active.evolved
+                ? `EXP: ${active.exp} / ${active.maxExp}（究極進化達成！）`
+                : `EXP: ${active.exp} / ${active.maxExp}（進化目標 Lv.${EVO_REQUIRED_LEVEL}／高レベルほど必要EXPが大幅増加）`);
+            const bar = el('petlab-exp-bar');
+            if (bar) bar.style.width = `${pct}%`;
+
+            if (!listBox) return;
+            listBox.innerHTML = appState.pets.map(p => {
+                const isSelected = p.id === appState.activePetId;
+                const name = p.evolved ? p.evolvedName : p.baseName;
+                return `
+                <button type="button" onclick="petSelect('${p.id}')" class="text-left rounded-2xl p-4 transition border ${isSelected ? 'bg-slate-900/95 border-pink-400 shadow-[0_0_20px_rgba(244,114,182,0.35)]' : 'bg-slate-950/75 border-cyan-400/25 hover:border-cyan-300/60'}">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-xl bg-slate-900/90 border border-cyan-400/35 p-1.5 shrink-0">
+                                ${getCyberPetSVG(p.species, p.evolved)}
+                            </div>
+                            <div>
+                                <div class="text-[10px] font-cyber font-black text-cyan-300">${p.no}</div>
+                                <div class="text-sm font-black text-white">${name}</div>
+                                <div class="text-[10px] font-bold text-pink-300">Lv.${p.level} ${p.evolved ? '★究極進化済' : `成長形態 (EXP ${p.exp}/${p.maxExp})`}</div>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-black px-2.5 py-1 rounded-full ${isSelected ? 'bg-gradient-to-r from-cyan-400 to-pink-500 text-slate-950' : 'bg-slate-800 text-sky-200'}">
+                            ${isSelected ? '相棒中' : '選ぶ'}
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-sky-100/75">${p.desc}</p>
+                    <div class="text-[10px] font-black text-amber-300 mt-2">✨ ${p.bonus}</div>
+                </button>`;
+            }).join('');
+        }
+
+        window.petSelect = (id) => {
+            appState.activePetId = id;
+            renderPetLab();
+            const pet = getActivePet();
+            showToast(`🐾 ${pet.evolved ? pet.evolvedName : pet.baseName} を相棒に設定しました！`);
+        };
+
+        window.petFeedExp = () => {
+            const cost = 2000;
+            if (appState.coins < cost) { showToast('⚠️ チップが足りません（2,000 C 必要）'); return; }
+            appState.coins -= cost;
+            setText('header-coins', appState.coins.toLocaleString());
+            setText('arena-header-coins', appState.coins.toLocaleString());
+            grantPetExp(40, 'エネルギー注入');
+        };
+
+        window.petEvolveActive = () => {
+            const cost = 10000;
+            const pet = getActivePet();
+            if (pet.evolved) { showToast('✨ すでに究極進化を達成しています！'); return; }
+            if (appState.coins < cost) { showToast('⚠️ チップが足りません（進化には 10,000 C 必要）'); return; }
+            appState.coins -= cost;
+            setText('header-coins', appState.coins.toLocaleString());
+            setText('arena-header-coins', appState.coins.toLocaleString());
+            pet.evolved = true;
+            pet.level = Math.max(pet.level, EVO_REQUIRED_LEVEL);
+            renderPetLab();
+            showToast(`🌟 究極進化成功！「${pet.evolvedName}」に覚醒しました！`);
+        };
+
+        /* ==================== わかりやすいネオンルーレット ==================== */
+        const rouletteState = {
+            stake: 2000,
+            spinning: false,
+            angle: 0,
+            history: []
+        };
+
+        function updateRouletteUI() {
+            setText('roulette-current-bet-label', `${rouletteState.stake.toLocaleString()} C`);
+            document.querySelectorAll('.roulette-stake-btn').forEach(btn => {
+                const s = Number(btn.dataset.stake);
+                const active = s === rouletteState.stake;
+                btn.className = `roulette-stake-btn px-3.5 py-1.5 rounded-xl font-cyber text-xs font-black border transition ${
+                    active
+                        ? 'border-amber-300 bg-amber-400/20 text-amber-200 shadow-[0_0_12px_rgba(251,191,36,0.3)]'
+                        : 'border-cyan-400/35 bg-slate-900 text-sky-200 hover:border-cyan-300'
+                }`;
+            });
+            document.querySelectorAll('.roulette-payout-preview').forEach(span => {
+                const mult = Number(span.dataset.mult || 2);
+                span.textContent = `${(rouletteState.stake * mult).toLocaleString()} C`;
+            });
+            renderRouletteHistory();
+        }
+
+        function renderRouletteHistory() {
+            const box = el('roulette-history');
+            if (!box) return;
+            if (!rouletteState.history.length) {
+                box.innerHTML = '<span class="text-slate-400">まだ履歴はありません</span>';
+                return;
+            }
+            box.innerHTML = rouletteState.history.map(item => {
+                const badgeCls = item.outcome === 'GOLD'
+                    ? 'bg-amber-400/20 border-amber-300/60 text-amber-200'
+                    : (item.outcome === 'PINK'
+                        ? 'bg-pink-500/20 border-pink-400/60 text-pink-200'
+                        : 'bg-cyan-500/20 border-cyan-400/60 text-cyan-200');
+                return `<span class="px-2.5 py-1 rounded-lg border ${badgeCls} text-[11px] font-black">${item.icon} ${item.outcome} ${item.won ? '◎' : '×'}</span>`;
+            }).join('');
+        }
+
+        window.setRouletteStake = (amount) => {
+            if (rouletteState.spinning) return;
+            rouletteState.stake = amount;
+            updateRouletteUI();
+        };
+
+        window.spinNeonRoulette = (bet) => {
+            if (rouletteState.spinning) return;
+            const cost = rouletteState.stake;
+            if (appState.coins < cost) {
+                showToast(`⚠️ チップが足りません（${cost.toLocaleString()} C 必要）`);
+                return;
+            }
+
+            rouletteState.spinning = true;
+            document.querySelectorAll('.roulette-spin-btn').forEach(b => b.disabled = true);
+            appState.coins -= cost;
+            setText('header-coins', appState.coins.toLocaleString());
+            setText('arena-header-coins', appState.coins.toLocaleString());
+
+            const r = Math.random();
+            const outcome = r < 0.44 ? 'CYAN' : (r < 0.88 ? 'PINK' : 'GOLD');
+            const targetAngleMap = { CYAN: 120, PINK: 240, GOLD: 360 };
+            const baseMod = ((rouletteState.angle % 360) + 360) % 360;
+            const delta = ((targetAngleMap[outcome] - baseMod) + 360) % 360;
+            rouletteState.angle += 360 * 3 + delta;
+
+            const wheel = el('roulette-wheel-inner');
+            if (wheel) wheel.style.transform = `rotate(${rouletteState.angle}deg)`;
+            setText('roulette-center-icon', '⚡');
+            setText('roulette-result-label', 'SPINNING');
+            setText('roulette-status-banner', `${bet} に ${cost.toLocaleString()} C 賭けて回転中...`);
+
+            setTimeout(() => {
+                const iconMap = { CYAN: '🔵', PINK: '🌸', GOLD: '👑' };
+                const won = outcome === bet;
+                setText('roulette-center-icon', iconMap[outcome]);
+                setText('roulette-result-label', outcome);
+
+                rouletteState.history.unshift({ outcome, icon: iconMap[outcome], won });
+                rouletteState.history = rouletteState.history.slice(0, 8);
+                renderRouletteHistory();
+
+                if (won) {
+                    const mult = outcome === 'GOLD' ? 5 : 2;
+                    const prize = cost * mult;
+                    setText('roulette-status-banner', `🎉 当たり！${outcome} 停止で ${prize.toLocaleString()} C 獲得！`);
+                    awardWinCoins(prize, `ネオンルーレット ${outcome} 的中`, outcome === 'GOLD' ? 55 : 30);
+                } else {
+                    setText('roulette-status-banner', `💥 今回の出目は ${outcome} でした。別の賭け金や色で再挑戦！`);
+                    showToast(`🎡 結果は ${outcome}！次は当たるかも！`);
+                }
+
+                rouletteState.spinning = false;
+                document.querySelectorAll('.roulette-spin-btn').forEach(b => b.disabled = false);
+            }, 1050);
+        };
+
+        function showToast(msg) {
+            const box = el('toast-box');
+            if (!box) return;
+            const item = document.createElement('div');
+            item.className = 'px-4 py-2.5 rounded-xl bg-slate-950/95 border border-pink-400/70 text-xs sm:text-sm font-black text-white shadow-lg';
+            item.textContent = msg;
+            box.appendChild(item);
+            setTimeout(() => item.remove(), 3200);
+        }
+
+        function awardWinCoins(amount, reason, expGain = 50) {
+            appState.coins += amount;
+            setText('header-coins', appState.coins.toLocaleString());
+            setText('arena-header-coins', appState.coins.toLocaleString());
+            showToast(`🏆 ${reason}！ +${amount.toLocaleString()} C`);
+            if (expGain > 0) {
+                grantPetExp(expGain, reason);
+            }
+        }
+
+        /* ==================== ルール説明データ（全8種） ==================== */
+        const CARD_GAME_RULES = [
+            { id: 'daifugo', icon: '👑', title: '大富豪（4人対戦）', goal: '手札を一番早くすべて出し切れば勝利です。', points: ['強さの順：3 < 4 < 5 < 6 < 7 < 8 < 9 < 10 < J < Q < K < A < 2 < JOKER', '場に出ている枚数と同じ枚数で、より強い数字を出せます（出せない時は「パス」）。'] },
+            { id: 'oldmaid', icon: '🃏', title: 'ババ抜き（4人対戦）', goal: '手札をすべてなくして勝ち抜けると勝利です（最後にJOKERを持つ1人が負け）。', points: ['同じ数字のペアは自動で捨てられます。', '光っている隣のCPUの裏向きカードをタップして1枚引きます。'] },
+            { id: 'jijinuki', icon: '🕵️', title: 'ジジ抜き（4人対戦）', goal: 'ババ抜きと同じく、手札をすべてなくして勝ち抜けると勝利です。', points: ['JOKERは使わず、通常のトランプからランダムに1枚抜かれた状態でスタートします。', 'ペアを作れない1枚（＝ジジ）がどの数字か分からない心理戦が楽しめます。'] },
+            { id: 'blackjack', icon: '🎰', title: 'ブラックジャック（1対1・ディーラー戦）', goal: '合計点数を21に近づけ、ディーラーより高い点数なら勝利です（21超過は即負け）。', points: ['2〜10は数字通り、J・Q・Kは10点、Aは1点または11点として自動計算されます。', '「ヒット」でもう1枚引き、「スタンド」で現在の点数で勝負します。'] },
+            { id: 'sevens', icon: '7️⃣', title: '七並べ（4人対戦）', goal: '手札をすべて場に出し切ると勝利です。', points: ['各マークの「7」が最初に場に置かれ、そこから隣り合う数字を出せます。', '光っているカードをクリックして出し、出せない時は「パス」します。'] },
+            { id: 'speed', icon: '⚡', title: 'スピード（1対1・リアルタイム戦）', goal: '手札と山札をCPUより先にすべて出し切れば勝利です。', points: ['中央の2枚の台札と「±1（AとKも繋がる）」のカードを素早く出します。', '行き詰まったら「台札をめくる」ボタンを押しましょう。'] },
+            { id: 'highlow', icon: '📈', title: 'ハイ＆ロー（1人挑戦・連勝バトル）', goal: '連勝して「賞金を受け取る」を押せば勝利＆チップ獲得です。', points: ['現在のカードより次のカードが高いか低いかを予想します（同じ数字は当たり扱い）。', '連勝するほど報酬が伸びますが、外れると連勝がリセットされます。'] },
+            { id: 'memory', icon: '🧠', title: '神経衰弱バトル（1対1・スコア対決）', goal: '全10ペアが揃った時点で、CPUより高いポイント（PTS）を持っていれば勝利です。', points: ['同じ数字のペアを揃えると得点が入ります。', 'ピンチの時は右上の「👁️ 再スキャン」も活用しましょう。'] }
+        ];
+
+        let activeRuleFilter = 'all';
+
+        function renderRulesScreen(filterId = activeRuleFilter) {
+            activeRuleFilter = filterId;
+            const filterBox = el('rules-filter-buttons');
+            const listBox = el('rules-cards-container');
+            if (!filterBox || !listBox) return;
+
+            filterBox.innerHTML = [
+                `<button type="button" onclick="renderRulesScreen('all')" class="px-3 py-1 rounded-xl text-[11px] font-black transition ${filterId === 'all' ? 'bg-gradient-to-r from-cyan-400 to-pink-500 text-slate-950' : 'bg-slate-900 text-sky-200 border border-cyan-400/30'}">すべて (8)</button>`,
+                ...CARD_GAME_RULES.map(r => `
+                    <button type="button" onclick="renderRulesScreen('${r.id}')" class="px-3 py-1 rounded-xl text-[11px] font-black transition ${filterId === r.id ? 'bg-gradient-to-r from-cyan-400 to-pink-500 text-slate-950' : 'bg-slate-900 text-sky-200 border border-cyan-400/30'}">
+                        ${r.icon} ${r.title.split('（')[0]}
+                    </button>
+                `)
+            ].join('');
+
+            const targetRules = filterId === 'all' ? CARD_GAME_RULES : CARD_GAME_RULES.filter(r => r.id === filterId);
+            listBox.innerHTML = targetRules.map(r => `
+                <div class="bg-slate-950/80 border border-cyan-400/35 rounded-2xl p-4 flex flex-col justify-between space-y-3">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="text-base font-black text-white">${r.icon} ${r.title}</h3>
+                            <button type="button" onclick="launchGameArena('${r.id}')" class="px-3 py-1 rounded-xl bg-gradient-to-r from-cyan-400 to-pink-500 text-slate-950 text-[11px] font-black shrink-0">
+                                遊ぶ →
+                            </button>
+                        </div>
+                        <div class="text-xs font-black text-amber-300 bg-amber-500/10 border border-amber-400/30 rounded-xl px-3 py-2">
+                            🏆 勝利条件: ${r.goal}
+                        </div>
+                        <ul class="space-y-1.5 text-xs text-sky-100/85 list-disc pl-4">
+                            ${r.points.map(pt => `<li>${pt}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.openGameRule = (gameId) => {
+            switchScreen('rules');
+            renderRulesScreen(gameId || 'all');
+        };
+
+        /* ==================== カード描画＆各ミニゲーム ==================== */
+        const SUIT_SYMBOLS = { S: '♠', H: '♥', D: '♦', C: '♣', JOKER: '★' };
+        function rankLabel(r) {
+            if (r === 14) return '2';
+            if (r === 13) return 'A';
+            if (r === 12) return 'K';
+            if (r === 11) return 'Q';
+            if (r === 10) return 'J';
+            if (r === 15 || r === 99) return 'JOKER';
+            return String(r);
+        }
+
+        function renderCardHTML(card, opts = {}) {
+            const { selectable = false, selected = false, onclick = '', highlight = false } = opts;
+            if (!card) return '';
+            const isRed = card.suit === 'H' || card.suit === 'D';
+            const isJoker = card.suit === 'JOKER';
+            const cls = [
+                'playing-card',
+                isJoker ? 'joker-card' : (isRed ? 'red-suit' : 'black-suit'),
+                selectable ? 'card-selectable' : '',
+                selected ? 'card-selected' : '',
+                highlight ? 'ring-2 ring-amber-300' : ''
+            ].join(' ');
+            const sym = SUIT_SYMBOLS[card.suit] || '';
+            const lbl = card.label || rankLabel(card.rank);
+            return `
+            <div ${onclick ? `onclick="${onclick}"` : ''} class="${cls}">
+                <div class="text-xs sm:text-sm font-black leading-none text-left">${lbl}<br><span class="text-[11px]">${sym}</span></div>
+                <div class="text-lg sm:text-2xl font-black self-center leading-none">${sym}</div>
+                <div class="text-[10px] font-black leading-none text-right opacity-75">${lbl}</div>
+            </div>`;
+        }
+
+        function renderCardBackHTML(onclick = '') {
+            return `
+            <div ${onclick ? `onclick="${onclick}"` : ''} class="card-back ${onclick ? 'cursor-pointer hover:scale-105 transition' : ''}">
+                <div class="w-9 h-14 rounded-md border border-white/35 flex items-center justify-center text-white/80 font-cyber text-xs font-black">♠♥</div>
+            </div>`;
+        }
+
+        function createStandardDeck(includeJoker = false) {
+            const deck = [];
+            ['S', 'H', 'D', 'C'].forEach(suit => {
+                for (let val = 1; val <= 13; val++) {
+                    const dfRank = val === 2 ? 15 : (val === 1 ? 14 : val);
+                    const label = val === 1 ? 'A' : val === 11 ? 'J' : val === 12 ? 'Q' : val === 13 ? 'K' : String(val);
+                    deck.push({ suit, val, dfRank, rank: dfRank, label });
+                }
+            });
+            if (includeJoker) deck.push({ suit: 'JOKER', val: 99, dfRank: 16, rank: 16, label: 'JOKER' });
+            for (let i = deck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [deck[i], deck[j]] = [deck[j], deck[i]];
+            }
+            return deck;
+        }
+
+        const dfState = { hands: [[], [], [], []], field: [], selectedIdx: [], turn: 0, active: false };
+        window.dfStartGame = () => {
+            const deck = createStandardDeck(true);
+            dfState.hands = [[], [], [], []];
+            deck.forEach((c, i) => dfState.hands[i % 4].push(c));
+            dfState.hands.forEach(h => h.sort((a, b) => a.dfRank - b.dfRank));
+            dfState.field = []; dfState.selectedIdx = []; dfState.turn = 0; dfState.active = true;
+            setText('df-status-text', 'あなたのターンです！');
+            dfRender();
+        };
+        window.dfToggleCard = (idx) => {
+            if (!dfState.active || dfState.turn !== 0) return;
+            const pos = dfState.selectedIdx.indexOf(idx);
+            if (pos >= 0) dfState.selectedIdx.splice(pos, 1); else dfState.selectedIdx.push(idx);
+            dfRender();
+        };
+        window.dfPlaySelected = () => {
+            if (!dfState.active || dfState.turn !== 0 || !dfState.selectedIdx.length) return;
+            const chosen = dfState.selectedIdx.map(i => dfState.hands[0][i]);
+            dfState.hands[0] = dfState.hands[0].filter((_, i) => !dfState.selectedIdx.includes(i));
+            dfState.selectedIdx = [];
+            dfState.field = chosen;
+            if (dfState.hands[0].length === 0) { dfState.active = false; awardWinCoins(3000, '大富豪勝利', 80); dfRender(); return; }
+            dfPassTurn();
+        };
+        window.dfPassTurn = () => {
+            if (!dfState.active) return;
+            dfState.field = [];
+            setText('df-status-text', '場が流れました。あなたのターンです！');
+            dfRender();
+        };
+        function dfRender() {
+            setHTML('df-cpu-area', [1, 2, 3].map(i => `<div class="bg-black/45 border border-cyan-400/30 rounded-2xl p-2.5 text-center"><div class="text-xs font-black">🤖 CPU-${i}</div><div class="font-cyber text-sm text-amber-300 mt-1">残り ${dfState.hands[i].length} 枚</div></div>`).join(''));
+            setHTML('df-field-cards', dfState.field.length ? dfState.field.map(c => renderCardHTML(c)).join('') : '<span class="text-xs text-cyan-200/60">場にカードはありません</span>');
+            setHTML('df-player-hand', dfState.hands[0].map((c, idx) => renderCardHTML(c, { selectable: true, selected: dfState.selectedIdx.includes(idx), onclick: `dfToggleCard(${idx})` })).join(''));
+        }
+
+        const pgState = { mode: 'oldmaid', hands: [[], [], [], []], turn: 0, active: false };
+        function pgStrip(hand) {
+            const counts = {};
+            hand.forEach(c => { counts[c.val] = (counts[c.val] || 0) + 1; });
+            const used = {};
+            return hand.filter(c => {
+                if (c.suit === 'JOKER') return true;
+                const pairTotal = Math.floor(counts[c.val] / 2) * 2;
+                used[c.val] = (used[c.val] || 0) + 1;
+                return used[c.val] > pairTotal;
+            });
+        }
+        window.pgStartGame = (mode = 'oldmaid') => {
+            pgState.mode = mode;
+            setText('pg-title', mode === 'jijinuki' ? '🕵️ ジジ抜き' : '🃏 ババ抜き');
+            const deck = createStandardDeck(mode === 'oldmaid');
+            if (mode === 'jijinuki') deck.pop();
+            pgState.hands = [[], [], [], []];
+            deck.forEach((c, i) => pgState.hands[i % 4].push(c));
+            pgState.hands = pgState.hands.map(pgStrip);
+            pgState.turn = 0; pgState.active = true;
+            setText('pg-status-text', '光っているCPUの裏向きカードから1枚引こう！');
+            pgRender();
+        };
+        window.pgDrawFromTarget = (cardIdx) => {
+            if (!pgState.active) return;
+            const target = [1, 2, 3].find(i => pgState.hands[i].length > 0);
+            if (!target) return;
+            const drawn = pgState.hands[target].splice(cardIdx, 1)[0];
+            if (!drawn) return;
+            pgState.hands[0].push(drawn);
+            pgState.hands[0] = pgStrip(pgState.hands[0]);
+            if (pgState.hands[0].length === 0) {
+                pgState.active = false;
+                awardWinCoins(2000, pgState.mode === 'jijinuki' ? 'ジジ抜き勝利' : 'ババ抜き勝利', 65);
+            } else {
+                setText('pg-status-text', 'ペアを整理しました！続けて引けます！');
+            }
+            pgRender();
+        };
+        function pgRender() {
+            const target = [1, 2, 3].find(i => pgState.hands[i].length > 0);
+            setHTML('pg-cpu-area', [1, 2, 3].map(i => {
+                const canDraw = pgState.active && target === i;
+                return `<div class="bg-black/45 border ${canDraw ? 'border-amber-300' : 'border-cyan-400/30'} rounded-2xl p-3"><div class="text-xs font-black mb-2">🤖 CPU-${i} (${pgState.hands[i].length}枚)</div><div class="flex flex-wrap gap-1 min-h-[82px]">${pgState.hands[i].map((_, idx) => renderCardBackHTML(canDraw ? `pgDrawFromTarget(${idx})` : '')).join('')}</div></div>`;
+            }).join(''));
+            setHTML('pg-player-hand', pgState.hands[0].map(c => renderCardHTML(c)).join(''));
+        }
+
+        const bjState = { deck: [], dealer: [], player: [], active: false };
+        function bjScore(hand) {
+            let s = 0, aces = 0;
+            hand.forEach(c => { if (c.val === 1) { s += 11; aces++; } else if (c.val >= 10) s += 10; else s += c.val; });
+            while (s > 21 && aces > 0) { s -= 10; aces--; }
+            return s;
+        }
+        window.bjStartGame = () => {
+            bjState.deck = createStandardDeck(false);
+            bjState.dealer = [bjState.deck.pop(), bjState.deck.pop()];
+            bjState.player = [bjState.deck.pop(), bjState.deck.pop()];
+            bjState.active = true;
+            setText('bj-status-text', 'ヒットまたはスタンドを選んでください');
+            bjRender(false);
+        };
+        window.bjHit = () => {
+            if (!bjState.active) return;
+            bjState.player.push(bjState.deck.pop());
+            if (bjScore(bjState.player) > 21) {
+                bjState.active = false;
+                bjRender(true);
+                setText('bj-status-text', '💥 バースト！参加経験値 +15 EXP を獲得！');
+                grantPetExp(15, 'ブラックジャック対戦');
+            } else {
+                bjRender(false);
+            }
+        };
+        window.bjStand = () => {
+            if (!bjState.active) return;
+            bjState.active = false;
+            while (bjScore(bjState.dealer) < 17) bjState.dealer.push(bjState.deck.pop());
+            const p = bjScore(bjState.player), d = bjScore(bjState.dealer);
+            bjRender(true);
+            if (d > 21 || p > d) {
+                setText('bj-status-text', `🎉 勝利！ ${p} vs ${d}`);
+                awardWinCoins(2500, 'ブラックジャック勝利', 65);
+            } else {
+                setText('bj-status-text', `💀 敗北… ${p} vs ${d}（参加経験値 +15 EXP）`);
+                grantPetExp(15, 'ブラックジャック対戦');
+            }
+        };
+        function bjRender(rev) {
+            setText('bj-player-score', `スコア: ${bjScore(bjState.player)}`);
+            setHTML('bj-player-hand', bjState.player.map(c => renderCardHTML(c)).join(''));
+            setText('bj-dealer-score', rev ? `スコア: ${bjScore(bjState.dealer)}` : 'スコア: ?');
+            setHTML('bj-dealer-hand', rev ? bjState.dealer.map(c => renderCardHTML(c)).join('') : renderCardHTML(bjState.dealer[0]) + renderCardBackHTML());
+        }
+
+        const svState = { hand: [], board: {}, active: false };
+        window.svStartGame = () => {
+            const deck = createStandardDeck(false);
+            svState.board = { S: Array(14).fill(false), H: Array(14).fill(false), D: Array(14).fill(false), C: Array(14).fill(false) };
+            svState.hand = [];
+            deck.forEach((c, i) => { if (c.val === 7) svState.board[c.suit][7] = true; else if (i % 4 === 0) svState.hand.push(c); });
+            svState.active = true;
+            setText('sv-status-text', '光っているカードをクリックして出しましょう！');
+            svRender();
+        };
+        function svCanPlay(c) {
+            const r = svState.board[c.suit];
+            return (c.val < 7 && r[c.val + 1]) || (c.val > 7 && r[c.val - 1]);
+        }
+        window.svPlayCard = (idx) => {
+            if (!svState.active) return;
+            const c = svState.hand[idx];
+            if (!svCanPlay(c)) { showToast('⚠️ まだ出せません！'); return; }
+            svState.hand.splice(idx, 1);
+            svState.board[c.suit][c.val] = true;
+            if (!svState.hand.length) { svState.active = false; awardWinCoins(2800, '七並べ勝利', 75); }
+            svRender();
+        };
+        window.svPassTurn = () => showToast('⏭ パスしました');
+        function svRender() {
+            setHTML('sv-cpu-area', [1, 2, 3].map(i => `<div class="bg-black/45 border border-cyan-400/30 rounded-xl p-2 text-center text-xs font-black">🤖 CPU-${i}</div>`).join(''));
+            setHTML('sv-board', ['S', 'H', 'D', 'C'].map(s => `<div class="flex items-center gap-1 min-w-max"><span class="w-6 font-black">${SUIT_SYMBOLS[s]}</span>${Array.from({ length: 13 }, (_, k) => k + 1).map(v => `<span class="w-6 h-7 rounded text-[11px] font-black flex items-center justify-center ${svState.board[s][v] ? 'bg-white text-slate-950' : 'bg-slate-900 text-slate-600'}">${svState.board[s][v] ? rankLabel(v) : '・'}</span>`).join('')}</div>`).join(''));
+            setHTML('sv-player-hand', svState.hand.map((c, idx) => renderCardHTML(c, { selectable: svCanPlay(c), highlight: svCanPlay(c), onclick: `svPlayCard(${idx})` })).join(''));
+        }
+
+        const spState = { deck: [], hand: [], center: [null, null], active: false };
+        function spAdj(a, b) {
+            if (!a || !b) return false;
+            const d = Math.abs(a.val - b.val);
+            return d === 1 || d === 12;
+        }
+        window.spStartGame = () => {
+            const deck = createStandardDeck(false);
+            spState.hand = deck.splice(0, 4);
+            spState.center = [deck.pop(), deck.pop()];
+            spState.deck = deck;
+            spState.active = true;
+            setText('sp-status-text', '台札と ±1 のカードをクリックで出そう！');
+            spRender();
+        };
+        window.spSelectHand = (idx) => {
+            if (!spState.active) return;
+            const c = spState.hand[idx];
+            const cIdx = spAdj(c, spState.center[0]) ? 0 : (spAdj(c, spState.center[1]) ? 1 : -1);
+            if (cIdx < 0) { showToast('⚠️ ±1 のカードではありません！'); return; }
+            spState.center[cIdx] = c;
+            spState.hand.splice(idx, 1);
+            if (spState.deck.length) spState.hand.push(spState.deck.pop());
+            if (!spState.hand.length && !spState.deck.length) { spState.active = false; awardWinCoins(2500, 'スピード勝利', 70); }
+            spRender();
+        };
+        window.spFlipNewCenter = () => {
+            if (!spState.active || !spState.deck.length) return;
+            spState.center[0] = spState.deck.pop();
+            spRender();
+        };
+        function spRender() {
+            setText('sp-cpu-count', '18 枚');
+            setText('sp-player-deck-count', `残り山札: ${spState.deck.length}枚`);
+            setHTML('sp-center-0', renderCardHTML(spState.center[0]));
+            setHTML('sp-center-1', renderCardHTML(spState.center[1]));
+            setHTML('sp-player-hand', spState.hand.map((c, idx) => {
+                const ok = spAdj(c, spState.center[0]) || spAdj(c, spState.center[1]);
+                return renderCardHTML(c, { selectable: ok, highlight: ok, onclick: `spSelectHand(${idx})` });
+            }).join(''));
+        }
+
+        const hlState = { cur: null, streak: 0, active: false };
+        window.hlStartGame = () => {
+            const d = createStandardDeck(false);
+            hlState.cur = d.pop(); hlState.streak = 0; hlState.active = true;
+            setText('hl-streak-badge', '🔥 0連勝');
+            setText('hl-status-text', '次のカードは HIGH か LOW か予想しよう！');
+            setHTML('hl-current-card', renderCardHTML(hlState.cur));
+            setHTML('hl-next-card', renderCardBackHTML());
+        };
+        window.hlGuess = (dir) => {
+            if (!hlState.active) return;
+            const nxt = createStandardDeck(false).pop();
+            setHTML('hl-next-card', renderCardHTML(nxt));
+            const ok = (dir === 'high' && nxt.val >= hlState.cur.val) || (dir === 'low' && nxt.val <= hlState.cur.val);
+            if (ok) {
+                hlState.streak++; hlState.cur = nxt;
+                setText('hl-streak-badge', `🔥 ${hlState.streak}連勝`);
+                setText('hl-status-text', `🎯 的中！現在 ${hlState.streak} 連勝！`);
+                setHTML('hl-current-card', renderCardHTML(hlState.cur));
+            } else {
+                hlState.streak = 0; hlState.active = false;
+                setText('hl-streak-badge', '🔥 0連勝');
+                setText('hl-status-text', '💥 ハズレ！リセットして再挑戦しよう！');
+            }
+        };
+        window.hlCashOut = () => {
+            if (!hlState.active || hlState.streak <= 0) return;
+            const streakCount = hlState.streak;
+            const amt = streakCount * 1000;
+            hlState.streak = 0; hlState.active = false;
+            awardWinCoins(amt, `ハイ＆ロー ${streakCount}連勝達成`, streakCount * 15);
+        };
+
+        const memState = { cards: [], flipped: [], pPts: 0, cPts: 0, locked: false, finished: false };
+        window.memStartGame = () => {
+            const base = [];
+            for (let v = 1; v <= 10; v++) {
+                const lbl = v === 1 ? 'A' : v === 10 ? '10' : String(v);
+                base.push({ suit: 'S', val: v, label: lbl, key: v, faceUp: false, matched: false });
+                base.push({ suit: 'H', val: v, label: lbl, key: v, faceUp: false, matched: false });
+            }
+            for (let i = base.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [base[i], base[j]] = [base[j], base[i]]; }
+            memState.cards = base.map((c, id) => ({ ...c, id }));
+            memState.flipped = []; memState.pPts = 0; memState.cPts = 0; memState.locked = false; memState.finished = false;
+            setText('mem-status-text', '2枚めくってペアを揃えよう！');
+            memRender();
+        };
+        window.memUseScanSkill = () => {
+            memState.cards.forEach(c => { if (!c.matched) c.faceUp = true; });
+            memRender();
+            setTimeout(() => { memState.cards.forEach(c => { if (!c.matched) c.faceUp = false; }); memRender(); }, 1500);
+        };
+        window.memFlipCard = (id) => {
+            if (memState.locked || memState.finished) return;
+            const c = memState.cards[id];
+            if (!c || c.faceUp || c.matched) return;
+            c.faceUp = true; memState.flipped.push(id);
+            memRender();
+            if (memState.flipped.length === 2) {
+                memState.locked = true;
+                const [a, b] = memState.flipped.map(i => memState.cards[i]);
+                setTimeout(() => {
+                    if (a.key === b.key) { a.matched = b.matched = true; memState.pPts += 100; }
+                    else { a.faceUp = b.faceUp = false; memState.cPts += 100; }
+                    memState.flipped = []; memState.locked = false;
+                    memRender();
+
+                    const remPairs = Math.floor(memState.cards.filter(card => !card.matched).length / 2);
+                    if (remPairs === 0 && !memState.finished) {
+                        memState.finished = true;
+                        if (memState.pPts >= memState.cPts) {
+                            setText('mem-status-text', `🎉 神経衰弱バトル勝利！ (${memState.pPts} vs ${memState.cPts})`);
+                            awardWinCoins(2600, '神経衰弱バトル勝利', 60);
+                        } else {
+                            setText('mem-status-text', `💀 惜敗… (${memState.pPts} vs ${memState.cPts}) 参加EXP +15獲得！`);
+                            grantPetExp(15, '神経衰弱プレイ');
+                        }
+                    }
+                }, 600);
+            }
+        };
+        function memRender() {
+            setText('mem-player-pts', `${memState.pPts} PTS`);
+            setText('mem-cpu-pts', `${memState.cPts} PTS`);
+            setText('mem-rem-pairs', `${Math.floor(memState.cards.filter(c => !c.matched).length / 2)} ペア`);
+            setHTML('mem-grid', memState.cards.map(c => c.matched
+                ? `<div class="w-[56px] h-[82px] rounded-[10px] border border-emerald-400/30 flex items-center justify-center text-[10px] text-emerald-300">済</div>`
+                : (c.faceUp ? renderCardHTML(c) : renderCardBackHTML(`memFlipCard(${c.id})`))
+            ).join(''));
+        }
+
+        function initApp() {
+            switchScreen('lobby');
+            renderPetLab();
+            renderRulesScreen('all');
+            updateRouletteUI();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
